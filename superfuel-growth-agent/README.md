@@ -1,44 +1,33 @@
 # Superfuel Growth Agent
 
-Self-improving marketing agent that helps Superfuel AI acquire **paying Amazon sellers**.
+Self-improving marketing agent that grows **paying Amazon sellers** for Superfuel via a 5-stage flywheel:
 
-## What it does
-
-1. Grounds pitches in seller pain (prime-catalog / high-order product gap)
-2. Proposes channel × persona campaigns with explicit targets
-3. Records funnel metrics and scores hit/miss
-4. Learns succeed vs fail into a durable playbook
-5. Plans activation so CAC becomes time-to-value
+1. Right **seller base** (scored DB)
+2. Right **channel**
+3. Right **campaign**
+4. **Intent** detection
+5. **Onboarding → activation → revenue**
 
 ## Quick commands
 
 ```bash
 cd superfuel-growth-agent
 npx @grok/agent-sdk@0.7.5 validate --dir .
-npx @grok/agent-sdk@0.7.5 info --dir . --json
 npm run check
 
-# Shared state so tool calls persist across invocations
 STATE=/tmp/superfuel-growth-state
-npx @grok/agent-sdk@0.7.5 tool call list_seller_pains --dir . --state-root "$STATE" --input '{"persona":"owner_run_brand"}'
-npx @grok/agent-sdk@0.7.5 tool call seed_demo_history --dir . --state-root "$STATE" --input '{}'
-npx @grok/agent-sdk@0.7.5 tool call learn_from_results --dir . --state-root "$STATE" --input '{}'
+npx @grok/agent-sdk@0.7.5 tool call seed_seller_base --dir . --state-root "$STATE" --input '{}'
+npx @grok/agent-sdk@0.7.5 tool call rank_seller_base --dir . --state-root "$STATE" --input '{}'
+npx @grok/agent-sdk@0.7.5 tool call diagnose_flywheel --dir . --state-root "$STATE" --input '{}'
 ```
 
-Local playground (needs Cursor credential):
+## Core tools
 
-```bash
-npx @grok/agent-sdk@0.7.5 dev
-```
-
-## Tools
-
-| Tool | Role |
+| Tool | Stage |
 | --- | --- |
-| `list_seller_pains` | ICP pain cards + channels |
-| `propose_campaign` | Store experiment hypothesis |
-| `record_campaign_result` | Score metrics → scale/iterate/kill |
-| `learn_from_results` | Update playbook |
-| `get_growth_dashboard` | KPI snapshot |
-| `seed_demo_history` | Demo succeed/fail data |
-| `plan_activation_journey` | Post-signup TTV plan |
+| `define_icp` / `upsert_seller_prospect` / `seed_seller_base` / `rank_seller_base` | Base |
+| `recommend_channels` | Channel |
+| `match_campaign_for_prospect` / `propose_campaign` / `record_campaign_result` / `learn_from_results` | Campaign |
+| `record_intent_signal` | Intent |
+| `advance_lead_stage` / `plan_activation_journey` | Convert |
+| `diagnose_flywheel` / `get_growth_dashboard` | Health |

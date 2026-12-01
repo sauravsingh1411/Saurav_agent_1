@@ -1,19 +1,23 @@
 ---
-description: Use when designing Superfuel acquisition experiments, metric scorecards, or self-improvement loops for marketing campaigns.
+description: Use when designing Superfuel acquisition experiments, seller-base targeting, intent detection, or diagnosing a broken growth flywheel stage.
 ---
 
-# Growth OS checklist
+# Growth OS — 5-stage flywheel
 
-1. Call `list_seller_pains` and pick one pain card that matches the persona.
-2. Call `get_growth_dashboard` (or `seed_demo_history` + `learn_from_results` if empty).
-3. Propose only campaigns that do **not** copy a losing pattern unless one lever changes.
-4. Set targets before spend: CPL, demo-book rate, paid conversion rate.
-5. After results, call `record_campaign_result` with a failReasonTag when it missed.
-6. Call `learn_from_results` and use `nextHypotheses` for the next `propose_campaign`.
-7. For every paid conversion narrative, attach `plan_activation_journey` so CAC converts to activated revenue.
+1. **Base:** `define_icp` → `upsert_seller_prospect` / `seed_seller_base` → `rank_seller_base` (require probableSellerScore + icpFitScore thresholds).
+2. **Channel:** `recommend_channels` using stage + intent + historical hit-rates.
+3. **Campaign:** `match_campaign_for_prospect` or `propose_campaign` with pain cards — never feature-first ads.
+4. **Intent:** `record_intent_signal` on pricing/demo/reply/booking/competitor/ASIN-burst events; act when hot/buying.
+5. **Convert:** `advance_lead_stage` + `plan_activation_journey` through onboarding → activation → paying.
 
-## Metric reminder
+When results disappoint, call `diagnose_flywheel` and fix the weakest stage first.
 
-- **Inputs:** spend, outreach volume, publish cadence, list size
-- **Outputs:** CTR/reply, CPL, demos, paid conversions, 7-day activation
-- **Learning KPI:** campaign hit-rate MoM
+## Seller-base signals (probable ecom seller)
+
+Amazon store URL, Brand Registry, FBA, ASIN count, revenue band, review velocity, founder/owner title, website.
+
+## Intent signals (examples)
+
+First-party: pricing page, demo CTA, booking, signup, return visit, outreach reply.  
+Marketplace proxy: new ASIN burst, ad spend surge, review velocity, marketplace expansion.  
+Research: competitor compare, LLM brand ask, partner referral click.
