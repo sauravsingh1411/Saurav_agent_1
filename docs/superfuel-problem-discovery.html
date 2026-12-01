@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Superfuel AI — Problem Discovery Document</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  :root {
+    --ink: #1a1f24;
+    --muted: #5b6570;
+    --line: #d8dee6;
+    --accent: #0f6b5c;
+    --accent-soft: #e7f4f1;
+    --warn: #8a4b12;
+    --bg: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.45;
+    font-size: 11pt;
+    margin: 0;
+    padding: 0;
+  }
+  .cover {
+    border: 1px solid var(--line);
+    padding: 28px 28px 24px;
+    margin-bottom: 22px;
+    background: linear-gradient(180deg, #f7faf9 0%, #ffffff 70%);
+  }
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 9pt;
+    color: var(--accent);
+    font-weight: 700;
+    margin: 0 0 10px;
+  }
+  h1 {
+    font-size: 22pt;
+    line-height: 1.2;
+    margin: 0 0 8px;
+    letter-spacing: -0.02em;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 11.5pt;
+    margin: 0 0 18px;
+    max-width: 42em;
+  }
+  .meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 20px;
+    font-size: 9.5pt;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+  }
+  .meta strong { color: var(--ink); }
+  .meta span { color: var(--muted); }
+  h2 {
+    font-size: 13.5pt;
+    margin: 22px 0 8px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid var(--accent);
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 11.5pt;
+    margin: 14px 0 6px;
+    color: var(--accent);
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 8px; }
+  ul, ol { margin: 0 0 10px; padding-left: 18px; }
+  li { margin-bottom: 4px; }
+  .box {
+    border: 1px solid var(--line);
+    background: var(--accent-soft);
+    padding: 12px 14px;
+    margin: 10px 0 12px;
+    page-break-inside: avoid;
+  }
+  .box.strong {
+    background: #fff;
+    border-left: 4px solid var(--accent);
+  }
+  .label {
+    font-size: 8.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px;
+    font-size: 9.5pt;
+    page-break-inside: avoid;
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 7px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #f3f6f8;
+    font-weight: 700;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 8px 0 12px;
+  }
+  .card {
+    border: 1px solid var(--line);
+    padding: 10px 12px;
+    page-break-inside: avoid;
+  }
+  .footnote {
+    margin-top: 24px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    font-size: 9pt;
+    color: var(--muted);
+  }
+  .page-break { page-break-before: always; }
+  .muted { color: var(--muted); }
+  .tiny { font-size: 9pt; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <p class="eyebrow">Problem Discovery Document · Draft v1</p>
+  <h1>Self-Improving Marketing Agent for Superfuel AI</h1>
+  <p class="subtitle">
+    User-first discovery of the seller growth problem, mapped to Superfuel’s acquisition goal:
+    get more Amazon sellers to sign up and pay — through campaigns that learn from their own results.
+  </p>
+  <div class="meta">
+    <div><strong>Company</strong><br /><span>Superfuel AI (superfuel.io)</span></div>
+    <div><strong>Role lens</strong><br /><span>Founding Marketer · Growth via AI agents</span></div>
+    <div><strong>North-star outcome</strong><br /><span>Paying sellers ↑ (signups → activation → revenue)</span></div>
+    <div><strong>Method</strong><br /><span>Seller pain → offer fit → campaign loop → learn</span></div>
+  </div>
+</section>
+
+<h2>1. Problem Statement</h2>
+<div class="box strong">
+  <div class="label">Core problem</div>
+  <p>
+    Superfuel has a product that can grow Amazon sellers’ sales by continuously managing listings,
+    images, pricing, and ads — measuring every change and fixing what hurts. But growth for Superfuel
+    itself still depends on finding, converting, and activating the right sellers at scale.
+  </p>
+  <p style="margin-bottom:0">
+    <strong>Build a self-improving marketing agent that increases paying sellers for Superfuel AI</strong>
+    by (1) targeting the real seller pain of “too few catalogs/products become high-order generators,”
+    (2) running acquisition campaigns across channels, (3) measuring what works with clear input/output
+    metrics, and (4) feeding succeed vs fail data back into the agent so campaigns, messaging, and
+    onboarding improve without waiting for manual post-mortems.
+  </p>
+</div>
+<p>
+  This mirrors Superfuel’s own product philosophy: <em>plan → execute → measure → keep what works →
+  reverse what fails → learn</em> — applied to marketing instead of Amazon catalog ops.
+</p>
+
+<h2>2. User-First: What Sellers Actually Want</h2>
+<p>
+  From offline + online seller conversations (Meesho fashion seller reality; transferable to marketplace
+  sellers on Amazon), the true growth metric sellers care about is:
+</p>
+<div class="box">
+  <div class="label">Seller north star</div>
+  <p style="margin:0"><strong>GMV / day (average) increasing month-over-month.</strong></p>
+</div>
+<p>That GMV usually comes from a mix of:</p>
+<ul>
+  <li><strong>80OC catalogs</strong> — the minority of catalogs that contribute ~80% of orders</li>
+  <li>Past degrowing catalogs that need rescue or retirement</li>
+  <li>New catalogs trying to become the next “prime” catalog</li>
+</ul>
+<h3>Seller success definition</h3>
+<p>
+  Fashion sellers typically launch ~<strong>10 new catalog designs / month</strong>. On average only
+  ~<strong>2 succeed</strong> (reach order levels comparable to their previous top catalogs). Each failed
+  attempt still costs R&amp;D money and labour.
+</p>
+<div class="box strong">
+  <div class="label">Expectation of success</div>
+  <p style="margin:0">
+    Sellers do not primarily want “more tools.” They want to <strong>2× the number of prime catalogs</strong>
+    — more SKUs/catalogs that reliably generate high orders — without proportionally increasing failed
+    experiments and wasted production cost.
+  </p>
+</div>
+
+<h2>3. Catalog Journey (Where Pain Lives)</h2>
+<p>
+  Catalog creation has stages. Personas differ (manufacturer / wholesaler / high-DRR seller / small seller)
+  based on production capability, cash, and risk appetite — but research behaviour often collapses to a few
+  common heuristics:
+</p>
+<ol>
+  <li>Copy what worked in a seller peer group</li>
+  <li>Follow offline market / trend demand</li>
+  <li>Use marketplace insight pages (e.g. Flipkart Insights) for all-India demand</li>
+  <li>Pick designs from designer hubs / trend catalogs</li>
+</ol>
+<div class="box">
+  <div class="label">Scope boundary (important)</div>
+  <p style="margin:0">
+    Telling sellers <em>exactly which catalog to produce</em> is a full demand-prediction system — out of
+    current scope. This discovery focuses on <strong>post-listing growth</strong>: once a catalog is listed,
+    help it survive, get views, convert, and enter the high-order flywheel.
+  </p>
+</div>
+<h3>Why many catalogs die early</h3>
+<p>
+  Many catalogs get killed before ~20 orders because the ranker never gives enough views. Early views are
+  gated by cold-start performance signals such as:
+</p>
+<ul>
+  <li><strong>O/V</strong> — Orders / Views</li>
+  <li><strong>CTR</strong> — Click-through rate</li>
+  <li><strong>O/C</strong> — Orders / Clicks</li>
+  <li><strong>Quality signals</strong> — e.g. getting ≥1 rating within first few orders materially improves chances</li>
+</ul>
+<p>
+  So success is not “list a demand-based product and hope.” It needs a strategy that deliberately pushes
+  the flywheel metrics. Today many sellers only: pick a good product → spend on ads → cut price/margin —
+  without knowing the right ad numbers or the right price drop to kickstart performance.
+</p>
+
+<h2>4. Market Gap → Superfuel Offer Fit</h2>
+<div class="two-col">
+  <div class="card">
+    <h3 style="margin-top:0">Gap</h3>
+    <p class="tiny">Seller side</p>
+    <p style="margin:0">
+      Missing a system that helps increase the count of high-order-generating catalogs/products —
+      by continuously improving listing, creative, price, and ads against measured outcomes.
+    </p>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Superfuel wedge</h3>
+    <p class="tiny">Product side</p>
+    <p style="margin:0">
+      An AI agent that already does listing, images, pricing, ads daily; measures impact; reverses bad
+      moves; learns. Positioning should sell <strong>more winning products</strong>, not “AI features.”
+    </p>
+  </div>
+</div>
+<p>
+  <strong>Marketing implication:</strong> use this pain as the pitch. Campaigns should not say
+  “we have an AI agent.” They should say: <em>“You launch 10, only 2 win — we help more of your listed
+  products become order machines, with measured changes and guardrails.”</em>
+</p>
+
+<h2 class="page-break">5. What the Marketing Agent Must Do</h2>
+<p>
+  Per JD, acquisition can explore content, paid ads, partnerships, events, LLM SEO, site/email funnel,
+  LinkedIn/email outreach. That exploration is required — but every experiment must share one operating system:
+</p>
+<ol>
+  <li><strong>Find where target sellers already are</strong> (communities, search, ads, partners, events, AI answers)</li>
+  <li><strong>Send a pain-led campaign</strong> (message × offer × channel × creative)</li>
+  <li><strong>Measure input &amp; output metrics</strong></li>
+  <li><strong>Keep / kill / fix</strong> based on succeed vs fail patterns</li>
+  <li><strong>Feed learning back into the agent</strong> so the next campaign improves immediately</li>
+  <li><strong>Convert → onboard → activate → retain → monetize</strong> with a frictionless journey</li>
+</ol>
+<p>
+  Vision parallel to sellers: sellers want more catalogs to work; Superfuel marketing wants more campaigns
+  to work. Both need R&amp;D + measured iteration — not one-shot creative.
+</p>
+<div class="box strong">
+  <div class="label">Self-improvement principle</div>
+  <p style="margin:0">
+    Do not rely only on asking sellers “what went well / badly.” Prefer structured data of succeed vs fail
+    cohorts (campaign, onboarding, activation, retention) and train the agent on that gap.
+  </p>
+</div>
+
+<h2>6. Metric System (Input → Output → Learning)</h2>
+<h3>6.1 Acquisition funnel metrics</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Stage</th>
+      <th>Input metrics (controllable)</th>
+      <th>Output metrics (result)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Reach</strong></td>
+      <td>Impressions, list size contacted, content publish cadence, partner placements</td>
+      <td>Reach, CTR, reply rate, branded search / LLM mention rate</td>
+    </tr>
+    <tr>
+      <td><strong>Lead</strong></td>
+      <td>Campaign spend, outreach volume, demo CTA rate, lead magnet offers</td>
+      <td>MQLs, demo booked, CPL, cost per qualified seller</td>
+    </tr>
+    <tr>
+      <td><strong>Conversion</strong></td>
+      <td>Sales capacity, demo script quality, offer packaging, proof assets</td>
+      <td>Signup rate, paid conversion, CAC, payback period</td>
+    </tr>
+    <tr>
+      <td><strong>Activation</strong></td>
+      <td>Time-to-first-plan, products connected, limits set, first agent actions</td>
+      <td>% activated in 7/14 days, time-to-value, first measured win</td>
+    </tr>
+    <tr>
+      <td><strong>Retention / Revenue</strong></td>
+      <td>Weekly updates, support SLAs, expansion asks, success reviews</td>
+      <td>Retention, expansion, churn, LTV, revenue per seller</td>
+    </tr>
+  </tbody>
+</table>
+<h3>6.2 Campaign experiment scorecard (for agent learning)</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Field</th>
+      <th>Why it matters</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Audience / persona</td><td>Manufacturer vs brand owner vs agency; US Amazon seller segment</td></tr>
+    <tr><td>Pain hook used</td><td>e.g. “too few products become winners” vs “ads too expensive”</td></tr>
+    <tr><td>Channel × format</td><td>LinkedIn DM, Reddit, paid search, newsletter, partner, event</td></tr>
+    <tr><td>Offer / CTA</td><td>30-min with Ben, product plan preview, case study proof</td></tr>
+    <tr><td>Leading KPI</td><td>CTR, reply, demo book rate</td></tr>
+    <tr><td>Lagging KPI</td><td>Paid conversion, activation, 30-day retention</td></tr>
+    <tr><td>Fail reason tag</td><td>Wrong audience / weak proof / friction in signup / price / trust</td></tr>
+    <tr><td>Decision</td><td>Scale / iterate / kill — with next hypothesis</td></tr>
+  </tbody>
+</table>
+<p class="tiny">
+  Primary business KPI for the agent: <strong>paying sellers acquired at acceptable CAC with healthy activation</strong>.
+  Secondary: campaign hit-rate (# campaigns that beat target CPL / demo rate) improving over time.
+</p>
+
+<h2>7. Market Research Notes (Pain + How Others Solve It)</h2>
+<h3>7.1 Current Amazon seller pain (external signals)</h3>
+<ul>
+  <li><strong>Profit squeeze:</strong> Rising ads, shipping, COGS, and FBA fees; many sellers report lower profitability despite raising prices.</li>
+  <li><strong>Ads complexity:</strong> Sellers know they must spend, but struggle with “right bids / ACoS / budget” — same gap noted in Meesho seller behaviour.</li>
+  <li><strong>Manual ops tax:</strong> Marketplace sellers still burn large weekly hours on listing, pricing, and content updates.</li>
+  <li><strong>Low trust in AI so far:</strong> Surveys show only a minority of sellers feel Amazon’s AI tools clearly helped them — creating both skepticism and a whitespace for agents that prove results with measured change logs.</li>
+</ul>
+<h3>7.2 How the market currently solves pieces of the problem</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Category</th>
+      <th>Examples</th>
+      <th>What they solve</th>
+      <th>What’s still missing</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Research suites</td><td>Helium 10, Jungle Scout, SmartScout</td>
+      <td>What to sell, keywords, competitive intel</td>
+      <td>Mostly decision support; seller still executes daily ops</td>
+    </tr>
+    <tr>
+      <td>Ads optimizers</td><td>Perpetua, Pacvue, Helium Ads, Quartile</td>
+      <td>Bid / budget automation toward ACoS or revenue goals</td>
+      <td>Often ads-only; weak closed loop across listing + image + price + ads</td>
+    </tr>
+    <tr>
+      <td>Agencies / VA teams</td>
+      <td>Amazon agencies, freelance optimizers</td>
+      <td>Human execution capacity</td>
+      <td>Expensive, inconsistent, slow learning loops; hard to scale micro-tests</td>
+    </tr>
+    <tr>
+      <td>Native Amazon tools</td>
+      <td>Automate Pricing, Experiments, Brand Analytics</td>
+      <td>Partial levers inside Seller Central</td>
+      <td>Fragmented; seller still owns orchestration and learning</td>
+    </tr>
+  </tbody>
+</table>
+<div class="box">
+  <div class="label">Whitespace for Superfuel</div>
+  <p style="margin:0">
+    Competitors sell <em>tools or channel automation</em>. Superfuel can sell <em>owned outcomes on listed products</em>:
+    more products entering the high-order flywheel, with every change measured and unsafe moves reversed.
+    That is the sharpest acquisition message for owner-run brands who cannot staff a full Amazon team.
+  </p>
+</div>
+<h3>7.3 Wild thoughts for acquisition (hypothesis backlog)</h3>
+<ul>
+  <li><strong>Pain-led creative factory:</strong> generate campaign variants around “2/10 products win” and “catalogs die before 20 orders,” A/B by persona.</li>
+  <li><strong>Proof as the product:</strong> lead with measured before/after case cards (Superfuel already has +36% to +126% examples) — agent auto-picks proof by niche.</li>
+  <li><strong>Where sellers already learn:</strong> Reddit r/FulfillmentByAmazon, seller Discord/Telegram, Facebook groups, Helium/Jungle Scout communities, podcasts, LLM answers (“best AI for Amazon listings”).</li>
+  <li><strong>Partner piggyback:</strong> co-sell with photographers, 3PLs, tax/accountants, PPC freelancers who hit the same ICP but don’t own full autonomous execution.</li>
+  <li><strong>Activation-first marketing:</strong> promise “see the 30-day plan before anything changes” — reduces trust friction and increases show-up / close rates.</li>
+  <li><strong>Closed-loop CRM memory:</strong> every failed demo tagged (price, trust, timing, wrong ICP); agent stops repeating dead messages.</li>
+</ul>
+
+<h2>8. Working Thesis (for Strategy → PRD → Agent)</h2>
+<ol>
+  <li>Seller growth = more high-order catalogs/products, not more random launches.</li>
+  <li>Post-listing flywheel metrics decide survival; sellers lack a measured operating system for this.</li>
+  <li>Superfuel’s product is already that system for Amazon — marketing must sell that outcome.</li>
+  <li>Acquisition is an exploration problem across channels, but learning must be centralized via experiment data.</li>
+  <li>The winning agent is judged by <strong>paying sellers + activation quality + improving campaign hit-rate</strong>, not vanity reach.</li>
+</ol>
+
+<div class="footnote">
+  <p><strong>Next steps:</strong> Strategy plan (channel sequencing + experiment design) → PRD for the self-improving marketing agent → build the agent demo.</p>
+  <p>Sources informing market notes: Superfuel JD &amp; site positioning; Jungle Scout State of the Amazon Seller 2025; SmartScout Voice of the Amazon Seller 2025; marketplace ops surveys; competitive category map (Helium 10, Jungle Scout, Perpetua, Pacvue, agencies).</p>
+  <p>Document purpose: structured articulation of founder-marketer thinking for Superfuel growth via a self-improving AI marketing agent.</p>
+</div>
+
+</body>
+</html>
