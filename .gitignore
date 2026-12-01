@@ -1,0 +1,10 @@
+node_modules
+.next
+.dist
+dist
+.env
+.env.local
+.agent-serve
+memory
+*.log
+.DS_Store
